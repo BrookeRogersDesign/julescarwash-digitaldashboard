@@ -460,7 +460,8 @@ const MONTHS = [
   { id:'jul26', label:'July 2026' },
   { id:'aug26', label:'August 2026' },
   { id:'sep26', label:'September 2026' },
-  { id:'oct26', label:'October 2026' }
+  { id:'oct26', label:'October 2026' },
+  { id:'nov26', label:'November 2026' }
 ];
 
 const DATA = {
@@ -673,6 +674,36 @@ const DATA = {
       conversions:'—', cpc:'—', roas:'—',
       campaigns: []
     }
+  },
+  nov26: {
+    instagram: {
+      followers:475, views:'17,562', viewsNum:17562, posts:13,
+      engagement:303, engagementRate:'3.2%', engNum:3.2, growth:23
+    },
+    tiktok: {
+      followers:1208, views:'43,427', viewsNum:43427, posts:9,
+      engagement:1059, engagementRate:'2.4%', engNum:2.4, growth:-2
+    },
+    facebook: {
+      followers:0, views:'—', viewsNum:0, posts:0,
+      engagement:0, engagementRate:'—', engNum:0, growth:0
+    },
+    aggregate: {
+      totalEngagement:1362, avgEngagementRate:'2.80%', avgEngNum:2.80,
+      totalViews:60989, totalFollowers:1683, growth:21, totalPosts:22
+    },
+    insights: {
+      worked:'Engagement jumped on both platforms. Instagram engagements rose from 74 to 303 and views from 4.9K to 17.6K on 13 posts (up from 8), with the top three Reels pulling 2,082–3,548 views each. TikTok engagements went from 144 to 1,059 and views from 4.0K to 43.4K on 9 posts.',
+      didntWork:'Static Instagram posts still reach far fewer people than Reels: the top three reached 36–147 accounts each, against 1,426–2,609 for the top Reels. TikTok followers held flat (1,208, down 2) despite the jump in views.',
+      improvements:'Keep November\'s cadence (13 Instagram posts, 9 TikToks) and keep Instagram weighted toward Reels. Look at what the top Reel (3,548 views) and the most-engaged TikTok (87 engagements) have in common and repeat it.',
+      audienceInsight:'Instagram added 23 followers (475), up from 18 in October. TikTok was flat at 1,208, for 1,683 total.'
+    },
+    audience: { gender:'TBD', location:'Tampa Bay, FL', age:'TBD', profession:'TBD' },
+    ads: {
+      spend:'—', impressions:'—', clicks:'—', ctr:'—',
+      conversions:'—', cpc:'—', roas:'—',
+      campaigns: []
+    }
   }
 };
 
@@ -756,6 +787,21 @@ const CONTENT = {
       { platform:'tiktok',    kind:'video', url:TT+'7695881965395889421', stats:'2,452 views · 107 engagements · 78 likes' },
       { platform:'tiktok',    kind:'video', url:TT+'7701457025561021709', stats:'666 views · 12 engagements · 12 likes' },
       { platform:'tiktok',    kind:'video', url:TT+'7698495559878970637', stats:'561 views · 19 engagements · 17 likes' }
+    ]
+  },
+  nov26: {
+    topPosts: [
+      { platform:'instagram', kind:'post', url:IG+'p/DfQHdwtH9pr/', stats:'Reach 147 · 9 engagements · 7 likes' },
+      { platform:'instagram', kind:'post', url:IG+'p/DgNLfwPIcgJ/', stats:'Reach 36 · 8 engagements · 8 likes' },
+      { platform:'instagram', kind:'post', url:IG+'p/Df8DtqklIeG/', stats:'Reach 134 · 6 engagements · 6 likes' }
+    ],
+    topVideos: [
+      { platform:'instagram', kind:'reel',  url:IG+'reels/DgGjOnzFatD/', stats:'3,548 views · reach 2,609 · 35 engagements' },
+      { platform:'instagram', kind:'reel',  url:IG+'reels/DfiZRTFm6i-/', stats:'3,169 views · reach 2,170 · 48 engagements' },
+      { platform:'instagram', kind:'reel',  url:IG+'reels/Df-oSlyIUOx/', stats:'2,082 views · reach 1,426 · 37 engagements' },
+      { platform:'tiktok',    kind:'video', url:TT+'7710369802040249614', stats:'2,356 views · 56 engagements · 54 likes' },
+      { platform:'tiktok',    kind:'video', url:TT+'7706300665131191565', stats:'2,061 views · 55 engagements · 50 likes' },
+      { platform:'tiktok',    kind:'video', url:TT+'7711511118979665166', stats:'1,979 views · 87 engagements · 81 likes' }
     ]
   }
 };
@@ -1135,7 +1181,7 @@ async function hubDelete(kind, id) {
   await loadHub();
 }
 
-let currentMonth = 'oct26';
+let currentMonth = 'nov26';
 let currentTab = 'overview';
 
 // === DATE ===
